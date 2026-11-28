@@ -286,7 +286,7 @@ R(
 R(
     "YUZU GARLIC SAUCE(OH-MY)", SAUCE,
     "Garlic|1100|g;"
-    "White Sugar|1000|g;"
+    "White Sugar|1750|g;"
     "Lemon Juice|825|g;"
     "Honey|500|g;"
     "Corn Syrup|500|g;"
