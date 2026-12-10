@@ -104,14 +104,14 @@ R(
     "White Sugar|150|g;"
     "Mirin|150|g;"
     "Tamari Soy|150|g;"
-    "Water|20|g;"
     "Sesame Oil|30|g;"
     "Garlic|20|g;"
     "White Vinegar|15|g;"
-    "Corn Starch|20|g;"
     "Ginger|10|g;"
     "Dashida|5|g;"
-    "Black Pepper|3|g",
+    "Black Pepper|3|g;"
+    "Corn Starch|20|g;"
+    "Water|20|g",
     "Grind garlic, ginger finely with mirin in Vitamix.~"
     "Mix together garlic, ginger and mirin with all other ingredients.~"
     "Bring to a boil, add the mix of corn starch and water.~"
@@ -210,9 +210,9 @@ R(
 R(
     "MISO GLAZE(SALMON)", SAUCE,
     "House Teriyaki Sauce|100|g;"
-    "Water|6.666666666666666667|g;"
+    "Aka Miso Paste|15|g;"
     "Corn Starch|6.666666666666666667|g;"
-    "Aka Miso Paste|15|g",
+    "Water|6.666666666666666667|g",
     "Whisk the miso paste into the teriyaki.~"
     "Make the cornstarch slurry with cold water.~"
     "Slowly whisk in slurry and simmer for one minute.",
@@ -276,9 +276,9 @@ R(
     "Mirin|4000|g;"
     "White Sugar|3000|g;"
     "Garlic(Crushed)|300|g;"
-    "Water|130|g;"
+    "Ginger(Crushed)|100|g;"
     "Cornstarch|130|g;"
-    "Ginger(Crushed)|100|g",
+    "Water|130|g",
     "Combine tamari soy, sugar, garlic and ginger.~"
     "Simmer for 30 minutes until flavors are infused.~"
     "Remove garlic and ginger.~"
@@ -299,9 +299,9 @@ R(
     "Canola Oil|500|g;"
     "Yuzu|300|g;"
     "Yuzu Kosho|160|g;"
-    "Water|50|g;"
+    "Chili Pepper Flakes|25|g;"
     "Corn Starch|50|g;"
-    "Chili Pepper Flakes|25|g",
+    "Water|50|g",
     "Confit garlic in canola oil until soft and golden for 2 hours at low temperature.~"
     "Blend confit garlic and oil until smooth.~"
     "Combine all ingredients and bring to a boil.~"
