@@ -563,7 +563,7 @@ R(
     "Slice kimchi to a similar thickness as cabbage.~"
     "Mix sliced kimchi and cabbage together.~"
     "Mix kimchi every 24 hours, mix bottom to top.~",
-    "40L batch as the recorded base recipe."
+    "1X: Fits in the big green plastic container."
 )
 
 R(
