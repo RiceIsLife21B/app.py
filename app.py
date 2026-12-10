@@ -103,7 +103,7 @@ R(
     "BULGOGI SAUCE(KBBQ)", SAUCE,
     "White Sugar|150|g;"
     "Mirin|150|g;"
-    "House Soy Sauce|150|g;"
+    "Tamari Soy|150|g;"
     "Water|20|g;"
     "Sesame Oil|30|g;"
     "Garlic|20|g;"
@@ -201,7 +201,7 @@ R(
     "Gochujang Paste|500|g;"
     "Minced Garlic|300|g;"
     "MSG|10|g;"
-    "House Soy Sauce|200|g;"
+    "Tamari Soy|200|g;"
     "Mushroom Powder|10|g",
     "Mix all ingredients together.",
     "1x: fits in 5L cambro"
@@ -221,7 +221,7 @@ R(
 
 R(
     "SEASONED SOY(GF)", SAUCE,
-    "House Soy Sauce|2000|g;"
+    "Tamari Soy|2000|g;"
     "Water|1000|g;"
     "Mirin|900|g;"
     "Sake|600|g;"
@@ -256,7 +256,7 @@ R(
 R(
     "TENTSUYU(TOFU)", SAUCE,
     "Water|400|g;"
-    "House Soy Sauce|200|g;"
+    "Tamari Soy|200|g;"
     "Mirin|160|g;"
     "White Sugar|20|g;"
     "Mushroom Powder|8|g",
@@ -265,7 +265,7 @@ R(
 
 R(
     "TERIYAKI SAUCE(CHICKEN)", SAUCE,
-    "House Soy Sauce|4000|g;"
+    "Tamari Soy|4000|g;"
     "Sake|4000|g;"
     "Mirin|4000|g;"
     "White Sugar|3000|g;"
@@ -273,7 +273,7 @@ R(
     "Water|130|g;"
     "Cornstarch|130|g;"
     "Ginger(Crushed)|100|g",
-    "Combine house soy sauce, sugar, garlic and ginger.~"
+    "Combine tamari soy, sugar, garlic and ginger.~"
     "Simmer for 30 minutes until flavors are infused.~"
     "Remove garlic and ginger.~"
     "Reduce by 25% or until desired consistency.~"
@@ -325,7 +325,7 @@ R(
 R(
     "CHICKEN BATTER", MAIN,
     "All Purpose Flour|205|g;"
-    "House Soy Sauce|10|g;"
+    "Tamari Soy|10|g;"
     "Kosher Salt|3|g;"
     "Can of Club Soda|355|ml",
     "Whisk all ingredients together until no lumps remain."
@@ -334,7 +334,7 @@ R(
 R(
     "CHICKEN BRINE", MAIN,
     "Water|2000|g;"
-    "House Soy Sauce|100|g;"
+    "Tamari Soy|100|g;"
     "Kosher Salt|50|g;"
     "White Sugar|20|g;"
     "Garlic(Crushed)|15|g;"
@@ -366,7 +366,7 @@ R(
 R(
     "DASHI EGG MARINADE", MAIN,
     "Water|2000|g;"
-    "House Soy Sauce|300|g;"
+    "Tamari Soy|300|g;"
     "White Sugar|100|g;"
     "Mirin|100|g;"
     "Kosher Salt|25|g;"
@@ -382,7 +382,7 @@ R(
 
 R(
     "GARLIC SHRIMP", MAIN,
-    "Green Onion Whites|200|g;"
+    "Green Onion Whites|100|g;"
     "Canola Oil|150|g;"
     "Garlic|100|g;"
     "White Vinegar|20|g;"
@@ -414,7 +414,7 @@ R(
     "White Sugar|600|g;"
     "Water|400|g;"
     "Mirin|200|g;"
-    "House Soy Sauce|150|g",
+    "Tamari Soy|150|g",
     "Whisk all ingredients together until dissolved."
 )
 
@@ -434,7 +434,7 @@ R(
     "Water (Soak overnight)|250|g;"
     "Shimeji Mushrooms|275|g;"
     "Water (Cooking)|250|g;"
-    "House Soy Sauce|100|g;"
+    "Tamari Soy|100|g;"
     "Water (Cooking)|250|g;"
     "White Sugar|20|g;"
     "Ginger|20|g;"
@@ -498,7 +498,7 @@ R(
     "TOFU MARINADE", MAIN,
     "Miso Paste|300|g;"
     "Mirin|150|g;"
-    "House Soy Sauce|30|g;"
+    "Tamari Soy|30|g;"
     "Dashida / Mushroom Powder|10|g;"
     "Gochugaru|10|g;"
     "Black Pepper|3|g",
@@ -530,7 +530,7 @@ R(
 R(
     "GARLIC CHIVES", SALAD,
     "Garlic Chives|1000|g;"
-    "House Soy Sauce|100|g;"
+    "Tamari Soy|100|g;"
     "White Sugar|50|g;"
     "Gochujang Paste|40|g;"
     "Rice Flour|30|g;"
@@ -581,7 +581,7 @@ R(
     "PICKLED JALAPEÑO", SALAD,
     "Jalapeño|1800|g;"
     "White Sugar|500|g;"
-    "House Soy Sauce|500|g;"
+    "Tamari Soy|500|g;"
     "Water|500|g;"
     "White Vinegar|500|g;"
     "Kosher Salt|20|g;"
@@ -596,14 +596,14 @@ R(
     "SESAME BROCCOLI", SALAD,
     "Broccoli|300|g;"
     "Garlic (Blitzed)|7.2|g;"
-    "House Soy Sauce|6|g;"
+    "Tamari Soy|6|g;"
     "Sesame Oil|4.8|g;"
     "Kosher Salt|1.92|g",
     "Cut broccoli into florets.~"
     "Steam broccoli in oven at 212°F for 3 minutes.~"
     "Cool in water bath.~"
     "Drain with a spinner.~"
-    "Mix broccoli with garlic, house soy, sesame oil, and salt.~"
+    "Mix broccoli with garlic, tamari soy, sesame oil, and salt.~"
     "Put on flat hotel pan, saran wrap and put in fridge.",
     "Base: 1X = 300 g. Usual batches: "
     "2X = 600 g, 3X = 900 g, 4X = 1,200 g."
