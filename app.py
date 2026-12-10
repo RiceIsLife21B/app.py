@@ -235,9 +235,12 @@ R(
 
 R(
     "SPICY MAYO", SAUCE,
-    "House Mayo|400|g;"
+    "Mayo|400|g;"
     "Gochujang Paste|40|g;"
-    "House Hot Sauce|40|g",
+    "Sriracha|40|g;"
+    "Lemon Juice|40|g;"
+    "Sugar|20|g;"
+    "Hot Sauce|27|g",
     "Mix all ingredients together."
 )
 
@@ -1660,6 +1663,7 @@ if recipe_name not in RECIPES:
 
 recipe = RECIPES[recipe_name]
 color = CATEGORY_COLORS[recipe["category"]]
+spicy_mayo_20l_factor = 14_450 / 400 if recipe_name == "SPICY MAYO" else None
 
 container_notes, general_notes = split_recipe_notes(
     recipe["notes"]
@@ -1729,8 +1733,24 @@ with st.container(key="recipe_detail"):
     # ======================================================
 
     factor = st.session_state.multiplier
+    spicy_mayo_20l_selected = (
+        spicy_mayo_20l_factor is not None
+        and factor == spicy_mayo_20l_factor
+        and st.session_state.custom_percentage is None
+    )
 
-    if st.session_state.custom_percentage is not None:
+    if spicy_mayo_20l_factor is not None:
+        st.button(
+            "20 L Batch",
+            key="spicy_mayo_20l",
+            type="primary" if spicy_mayo_20l_selected else "secondary",
+            on_click=select_multiplier,
+            args=(spicy_mayo_20l_factor,),
+        )
+
+    if spicy_mayo_20l_selected:
+        batch_text = f"CURRENT BATCH: 20 L ({fmt_factor(factor)})"
+    elif st.session_state.custom_percentage is not None:
         percentage_text = (
             f"{st.session_state.custom_percentage:g}%"
         )
