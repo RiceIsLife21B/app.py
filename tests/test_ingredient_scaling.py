@@ -34,26 +34,32 @@ class IngredientScalingTest(unittest.TestCase):
             amounts[match.group(1)] = match.group(2)
         return amounts
 
-    def test_spicy_mayo_and_yield_preset(self):
+    def test_spicy_mayo_yield_guide_and_scaling(self):
         self.click('SAUCES + DRESSINGS')
         self.click('SPICY MAYO')
+        self.assertNotIn('20 L Batch', {b.label for b in self.app.button})
+        guide = [m.value for m in self.app.markdown if m.value.startswith('<div class="container-guide">')]
+        self.assertEqual(len(guide), 1)
+        self.assertIn('14,450 g of mayo makes 20 L of spicy mayo.', guide[0])
+        steps = [m.value for m in self.app.markdown if m.value.startswith('<div class="step-block">')]
+        self.assertEqual(len(steps), 2)
+        self.assertIn('Dissolve sugar in lemon juice.', steps[0])
+        self.assertIn('Whisk everything together.', steps[1])
         self.scale('80', anchor=2)
         self.assertEqual(self.amounts(), {'Mayo': '800 g', 'Gochujang Paste': '80 g', 'Sriracha': '80 g', 'Lemon Juice': '80 g', 'Sugar': '40 g', 'Hot Sauce': '54 g'})
         self.scale('20', anchor=4)
         self.assertEqual(self.amounts()['Mayo'], '400 g')
-        self.click('20 L Batch')
-        preset = self.amounts()
-        self.assertEqual(preset['Mayo'], '14,450 g')
-        self.scale('7225', anchor=0)
-        self.assertEqual(self.amounts()['Mayo'], '7,225 g')
-        self.assertEqual(self.amounts()['Sriracha'], '722.5 g')
+        self.scale('14450', anchor=0)
+        self.assertEqual(self.amounts()['Mayo'], '14,450 g')
+        self.assertEqual(self.amounts()['Sriracha'], '1,445 g')
         before_error = self.amounts()
         for amount in ('', '0', '-10', 'NaN', '2.9999'):
             self.scale(amount)
             self.assertTrue(self.app.error, amount)
+            self.assertTrue(self.app.error[0].value.startswith(':red['))
             self.assertEqual(self.amounts(), before_error)
         self.click('Reset ingredient adjustment')
-        self.assertEqual(self.amounts(), preset)
+        self.assertEqual(self.amounts()['Mayo'], '400 g')
         self.scale('7225', anchor=0)
         self.click('SAUCES + DRESSINGS')
         self.click('SPICY MAYO')
@@ -69,6 +75,9 @@ class IngredientScalingTest(unittest.TestCase):
     def test_custom_percentage_is_restored_by_reset(self):
         self.click('SAUCES + DRESSINGS')
         self.click('SPICY MAYO')
+        {i.label: i for i in self.app.text_input}['Enter desired percentage'].set_value('0')
+        self.click('Apply percentage')
+        self.assertTrue(self.app.error[0].value.startswith(':red['))
         {i.label: i for i in self.app.text_input}['Enter desired percentage'].set_value('125')
         self.click('Apply percentage')
         self.assertEqual(self.amounts()['Mayo'], '500 g')
