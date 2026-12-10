@@ -210,13 +210,14 @@ R(
 R(
     "MISO GLAZE(SALMON)", SAUCE,
     "House Teriyaki Sauce|100|g;"
-    "Water|50|g;"
-    "Corn Starch|50|g;"
+    "Water|6.666666666666666667|g;"
+    "Corn Starch|6.666666666666666667|g;"
     "Aka Miso Paste|15|g",
     "Whisk the miso paste into the teriyaki.~"
     "Make the cornstarch slurry with cold water.~"
     "Slowly whisk in slurry and simmer for one minute.",
-    "Gently heat, do not let boil."
+    "Gently heat, do not let boil.~"
+    "Yield: A 60X batch makes 5.4 L."
 )
 
 R(
