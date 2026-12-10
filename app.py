@@ -657,16 +657,7 @@ SPECIAL_MULTIPLIERS = {
 # SAFE INGREDIENT MULTIPLIER
 # ==========================================================
 
-def format_amount(
-    amount,
-    unit,
-    multiplier,
-    recipe_name=None,
-    ingredient_name=None,
-):
-    amount = "" if amount is None else str(amount).strip()
-    unit = str(unit).strip()
-
+def batch_quantity(amount, multiplier, recipe_name, ingredient_name):
     override = (
         SPECIAL_MULTIPLIERS
         .get(recipe_name, {})
@@ -674,21 +665,21 @@ def format_amount(
         .get(ingredient_name)
     )
 
-    if override is not None:
-        return f"{override:,} {unit}"
-
-    if amount in ("", "?"):
-        return unit
-
     try:
-        value = Decimal(amount) * Decimal(str(multiplier))
-
-        if not value.is_finite():
-            raise InvalidOperation
-
+        value = (
+            Decimal(str(override)) if override is not None
+            else Decimal(str(amount)) * Decimal(str(multiplier))
+        )
+        return value if value.is_finite() else None
     except (InvalidOperation, ValueError, TypeError):
-        return f"{amount} {unit}".strip()
+        return None
 
+
+def format_amount(amount, unit, value):
+    amount = "" if amount is None else str(amount).strip()
+    unit = str(unit).strip()
+    if value is None:
+        return unit if amount in ("", "?") else f"{amount} {unit}".strip()
     if value == value.to_integral_value():
         text = f"{int(value):,}"
     else:
@@ -770,7 +761,12 @@ if "custom_percentage" not in st.session_state:
     st.session_state.custom_percentage = None
 
 
+def clear_ingredient_adjustment():
+    st.session_state.pop("ingredient_adjustment", None)
+
+
 def select_category(category):
+    clear_ingredient_adjustment()
     st.session_state.category = category
     st.session_state.recipe = None
     st.session_state.multiplier = 1.0
@@ -778,12 +774,14 @@ def select_category(category):
 
 
 def select_recipe(name):
+    clear_ingredient_adjustment()
     st.session_state.recipe = name
     st.session_state.multiplier = 1.0
     st.session_state.custom_percentage = None
 
 
 def select_multiplier(factor):
+    clear_ingredient_adjustment()
     st.session_state.multiplier = float(factor)
     st.session_state.custom_percentage = None
 
@@ -810,6 +808,7 @@ def set_custom_percent(percent_text):
 
     st.session_state.custom_percentage = float(value)
     st.session_state.multiplier = float(value / Decimal(100))
+    clear_ingredient_adjustment()
 
     return None
 
@@ -1534,6 +1533,7 @@ def login_screen():
 
 
 def end_login():
+    clear_ingredient_adjustment()
     token = st.session_state.pop("remembered_token", None)
     if token is not None:
         remembered_sessions().revoke(token)
@@ -1854,14 +1854,52 @@ with st.container(key="recipe_detail"):
             unsafe_allow_html=True,
         )
 
-        for ingredient in recipe["ingredients"]:
-            amount = format_amount(
-                ingredient["amount"],
-                ingredient["unit"],
-                factor,
-                recipe_name,
-                ingredient["name"],
+        ingredients = recipe["ingredients"]
+        quantities = [
+            batch_quantity(item["amount"], factor, recipe_name, item["name"])
+            for item in ingredients
+        ]
+        anchors = [i for i, value in enumerate(quantities) if value is not None and value > 0]
+
+        def anchor_label(i):
+            item = ingredients[i]
+            return f'{i + 1}. {item["name"]} ({item["unit"]})'
+
+        if anchors:
+            with st.expander("Scale by ingredient"):
+                st.caption("Enter the amount you have. The other quantities scale from the selected batch.")
+                with st.form("scale_by_ingredient", clear_on_submit=True):
+                    anchor = st.selectbox("Ingredient", anchors, format_func=anchor_label)
+                    target_text = st.text_input("Target amount", placeholder="Use the ingredient's listed unit")
+                    applied = st.form_submit_button("Scale batch")
+                if applied:
+                    clean = target_text.strip()
+                    if re.fullmatch(r"[0-9]{0,9}(?:\.[0-9]{1,3})?", clean) and clean and Decimal(clean) > 0:
+                        st.session_state.ingredient_adjustment = (anchor, Decimal(clean))
+                    else:
+                        st.error("Enter a positive amount without commas, with up to three decimal places.")
+
+        adjustment = st.session_state.get("ingredient_adjustment")
+        display_quantities = quantities
+        if adjustment is not None:
+            anchor, target = adjustment
+            source = quantities[anchor]
+            assert source is not None and source > 0
+            ratio = target / source
+            display_quantities = [
+                target if i == anchor else value * ratio if value is not None else None
+                for i, value in enumerate(quantities)
+            ]
+            label = ingredients[anchor]
+            st.caption(
+                f'Adjusted from the selected batch: {label["name"]} = '
+                f'{format_amount(label["amount"], label["unit"], target)}. '
+                'The batch label above is the starting batch, not the adjusted yield.'
             )
+            st.button("Reset ingredient adjustment", on_click=clear_ingredient_adjustment)
+
+        for ingredient, value in zip(ingredients, display_quantities):
+            amount = format_amount(ingredient["amount"], ingredient["unit"], value)
 
             ingredient_html = (
                 '<div class="ingredient-row">'
