@@ -503,7 +503,8 @@ R(
     "Gochugaru|10|g;"
     "Black Pepper|3|g",
     "Mix all ingredients together.~"
-    "Brush all 6 sides of cut tofu with marinade."
+    "Brush all 6 sides of cut tofu with marinade.",
+    "10X: Fits a container with at least 4.5 L capacity (yield: 4.5 L)."
 )
 
 
