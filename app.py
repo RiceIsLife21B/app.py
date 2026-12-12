@@ -374,7 +374,7 @@ R(
     "Tamari Soy|300|g;"
     "White Sugar|100|g;"
     "Mirin|100|g;"
-    "Kosher Salt|25|g;"
+    "Kosher Salt|10|g;"
     "Hon Dashi|24|g;"
     "Eggs|60|eggs",
     "Put 1 layer of eggs on a perforated hotel pan.~"
