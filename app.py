@@ -359,8 +359,7 @@ R(
     "Kombu|70|g;"
     "Kosher Salt|50|g;"
     "Katsuo Bushi|40|g;"
-    "Dried Shiitake Mushroom|30|g;"
-    "Hon Dashi|4|g",
+    "Dried Shiitake Mushroom|30|g",
     "Roast Salmon Head at 460°C at 50% Humidity for 15-20 minutes.~"
     "Slice Daikon in 1 inch thickness.~"
     "Bring all ingredients to boil in pot.~"
@@ -426,12 +425,13 @@ R(
 
 R(
     "MISO SOUP", MAIN,
-    "Dashi|4|L;"
-    "Aka Miso Paste|200|g;"
-    "Hon Dashi|4|g;"
-    "Kosher Salt|1|g",
-    "Mix dashi, hon dashi, miso paste and salt and bring to boil.",
-    "Confirm ingredients, amounts and preparation with Leo"
+    "Dashi|1|L;"
+    "Aka Miso Paste|50|g;"
+    "Hondashi|1|g;"
+    "Salt|2|g",
+    "Mix dashi, Hondashi, aka miso paste, and salt and bring to a boil.~"
+    "Serve with enoki mushrooms, wakame, tofu, and green onion.",
+    "Morning prep: Start with 3 L of dashi (3X batch)."
 )
 
 R(
