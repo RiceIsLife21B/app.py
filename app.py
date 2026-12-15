@@ -365,7 +365,8 @@ R(
     "Bring all ingredients to boil in pot.~"
     "Skim surface, and simmer for 40 minutes.~"
     "After simmering, strain while still hot.~"
-    "Then cool in ice water bath."
+    "Then cool in ice water bath.",
+    "Save the shiitake mushrooms after straining. Cool them, then vacuum-pack and refrigerate."
 )
 
 R(
@@ -597,7 +598,8 @@ R(
     "Pour boiling liquid over daikon until covered.~"
     "Cool before storing.~"
     "Mix pickled daikon every 24 hours, mix bottom to top.",
-    "4X + 8X Recipes have been modified to be accurate amounts."
+    "4X + 8X Recipes have been modified to be accurate amounts.~"
+    "Save the pickling liquid. Do not discard it."
 )
 
 R(
