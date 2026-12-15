@@ -488,6 +488,22 @@ R(
 )
 
 R(
+    "DASHIMAKI TAMAGO", MAIN,
+    "Eggs|1050|g;"
+    "House Dashi|250|g;"
+    "Tamari Soy|18|g;"
+    "Mirin|75|g;"
+    "Sugar|50|g;"
+    "Salt|10|g;"
+    "Sake|40|g",
+    "Mix the tamari, mirin, sugar, salt, and sake until the sugar and salt dissolve. "
+    "This seasoning premix can be made ahead. Keep the eggs and dashi separate.~"
+    "When ready to make the tamago, combine the eggs, house dashi (from the DASHI recipe), "
+    "and seasoning premix.",
+    "Use 193 g of seasoning premix per 1X batch. For larger batches, scale the premix with the eggs and dashi."
+)
+
+R(
     "WHITE RICE", MAIN,
     "Sekka Rice|2740|g;"
     "Water (White Rice)|2740|g;"
